@@ -27,7 +27,6 @@ sysctl --system
 %{ if preinstall_packages ~}
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y apt-transport-https ca-certificates curl gpg containerd etcd-client
 
 # containerd must use the systemd cgroup driver to match kubelet.
 mkdir -p /etc/containerd
@@ -48,3 +47,5 @@ systemctl enable kubelet
 %{ endif ~}
 
 touch /var/lib/cka-lab-ready
+
+# Kubectl explain deploy.spec.containers

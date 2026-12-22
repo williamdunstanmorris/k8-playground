@@ -6,10 +6,6 @@ module "vpc_frankfurt" {
   source = "./modules/aws-network"
 }
 
-module "ecr" {
-  source = "./modules/aws-ecr"
-}
-
 module "app_cluster" {
   source          = "./modules/aws-eks"
   cluster_name    = "Main"
@@ -25,4 +21,12 @@ module "bastion" {
     module.vpc_frankfurt,
     module.app_cluster
   ]
+}
+
+module "crate_db" {
+  source            = "./modules/aws-rds"
+  vpc_id            = module.vpc_frankfurt.vpc_id
+  public_subnet_ids = module.vpc_frankfurt.public_subnet_ids
+  my_ip_cidr        = "94.139.28.187/32"
+  db_identifier     = "crate"
 }

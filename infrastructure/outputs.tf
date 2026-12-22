@@ -11,3 +11,11 @@ output "certificate_arn" {
   description = "Certificate ARN"
   value       = module.dns.certificate_arn
 }
+
+output "crate_db_endpoint" {
+  value = module.crate_db.endpoint
+}
+
+output "crate_db_master_secret_arn" {
+  value = module.crate_db.master_secret_arn
+}
